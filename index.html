@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WealthCloud — 個人資產管理</title>
+  <meta name="description" content="WealthCloud 是一款專為 iOS 設計的個人資產管理 App，整合現金、股票、不動產與負債，讓你隨時掌握自己的財務全貌。" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    /* ── Lucide icon sizing ───────────────────────────────── */
+    .feature-icon svg { width: 24px; height: 24px; stroke-width: 1.8; }
+    .step-icon svg    { width: 28px; height: 28px; stroke-width: 1.8; }
+    .cat-icon svg     { width: 30px; height: 30px; stroke-width: 1.7; }
+    .privacy-icon svg { width: 26px; height: 26px; stroke-width: 1.8; }
+    .hero-badge-icon svg, .hero-badge2-icon svg { width: 17px; height: 17px; stroke-width: 2; }
+
+    /* ── Reset & Base ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #FA6B99;
+      --honey:   #FCB347;
+      --sage:    #5EC490;
+      --lavender:#A38FF0;
+      --accent:  #FF8061;
+      --cream:   #FFF7ED;
+      --peach:   #FFEDD9;
+      --text:    #1C1714;
+      --muted:   #7A6A60;
+      --border:  #F0E4D6;
+      --white:   #FFFFFF;
+      --radius:  20px;
+      --shadow:  0 8px 32px rgba(200,120,80,.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* ── Nav ──────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 60px;
+      background: rgba(255,247,237,.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .nav-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .nav-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    nav ul a:hover { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 7px 18px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: .85rem;
+      transition: opacity .2s;
+    }
+
+    .nav-cta:hover { opacity: .85; }
+
+    /* ── Hero ─────────────────────────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 90px 5vw 80px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(255,128,97,.1);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+      letter-spacing: .04em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      letter-spacing: -.02em;
+    }
+
+    .hero h1 .gradient {
+      background: linear-gradient(90deg, var(--rose), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 440px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: .95rem;
+      padding: 13px 24px;
+      border-radius: 100px;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 4px 16px rgba(255,128,97,.35);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,128,97,.4); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: .95rem;
+      padding: 13px 20px;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      transition: border-color .15s, color .15s;
+    }
+
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero visual */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-promo-img {
+      height: 520px;
+      width: auto;
+      border-radius: 20px;
+      box-shadow: 0 32px 80px rgba(120,60,30,.22);
+      object-fit: contain;
+    }
+
+    .hero-badge {
+      position: absolute;
+      right: -18px;
+      bottom: 90px;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .78rem;
+    }
+
+    .hero-badge-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(94,196,144,.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-badge strong { display: block; font-size: .75rem; }
+    .hero-badge span   { color: var(--sage); font-size: .7rem; font-weight: 600; }
+
+    .hero-badge2 {
+      position: absolute;
+      left: -20px;
+      top: 90px;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .78rem;
+    }
+
+    .hero-badge2-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(163,143,240,.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Section Base ─────────────────────────────────────── */
+    section { padding: 80px 5vw; }
+
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 48px;
+    }
+
+    /* ── Screenshots ──────────────────────────────────────── */
+    #screenshots { background: var(--cream); padding: 80px 0; overflow: hidden; }
+
+    #screenshots .section-inner { padding: 0 5vw; }
+    #screenshots .section-desc  { margin-bottom: 36px; }
+
+    .screenshots-track {
+      display: flex;
+      gap: 20px;
+      padding: 12px 5vw 32px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .screenshots-track::-webkit-scrollbar { display: none; }
+
+    .screenshot-item {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .screenshot-item img {
+      height: 480px;
+      width: auto;
+      border-radius: 18px;
+      box-shadow: 0 16px 48px rgba(120,60,30,.16);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .screenshot-item img:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 64px rgba(120,60,30,.22);
+    }
+
+    .screenshot-caption {
+      text-align: center;
+    }
+
+    .screenshot-caption .sc-tag {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .screenshot-caption .sc-title {
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .screenshot-caption .sc-desc {
+      font-size: .8rem;
+      color: var(--muted);
+      max-width: 200px;
+    }
+
+    .screenshots-hint {
+      text-align: center;
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ── Features Grid ────────────────────────────────────── */
+    #features { background: var(--white); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border: 1.5px solid var(--border);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: .9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── How It Works ─────────────────────────────────────── */
+    #how { background: var(--cream); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+      counter-reset: step;
+    }
+
+    .step {
+      position: relative;
+      padding: 28px 22px;
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      top: -14px;
+      left: 22px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-icon { margin-bottom: 14px; display:flex; align-items:center; justify-content:center; width:52px; height:52px; border-radius:14px; }
+
+    .step h3 {
+      font-size: .95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step p { font-size: .85rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── Categories ───────────────────────────────────────── */
+    #categories { background: var(--white); }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .cat-card {
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cat-icon { font-size: 28px; display:flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:12px; }
+    .cat-name { font-weight: 700; font-size: .95rem; }
+    .cat-subs { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── Pricing ──────────────────────────────────────────── */
+    #pricing { background: var(--cream); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 700px;
+    }
+
+    .plan-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      border: 1.5px solid var(--border);
+      position: relative;
+    }
+
+    .plan-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(160deg, #fff7ed 0%, #fff 100%);
+      box-shadow: 0 8px 32px rgba(255,128,97,.14);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      margin-bottom: 4px;
+    }
+
+    .plan-price span { font-size: 1rem; font-weight: 500; color: var(--muted); }
+
+    .plan-desc { font-size: .83rem; color: var(--muted); margin-bottom: 20px; }
+
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+
+    .plan-features li {
+      font-size: .88rem;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .plan-features li::before { content: "✓"; color: var(--sage); font-weight: 700; flex-shrink: 0; }
+
+    .plan-features li.dim { color: var(--muted); }
+    .plan-features li.dim::before { content: "—"; color: var(--border); }
+
+    /* ── Privacy ──────────────────────────────────────────── */
+    #privacy { background: var(--peach); }
+
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .privacy-card {
+      background: rgba(255,255,255,.6);
+      border-radius: 16px;
+      padding: 22px 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .privacy-icon { font-size: 26px; margin-bottom: 10px; display:flex; align-items:center; justify-content:center; width:48px; height:48px; border-radius:13px; }
+    .privacy-card h3 { font-size: .95rem; font-weight: 700; margin-bottom: 6px; }
+    .privacy-card p  { font-size: .85rem; color: var(--muted); }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,.6);
+      padding: 48px 5vw;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .footer-brand { max-width: 260px; }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .footer-logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .footer-tagline { font-size: .85rem; line-height: 1.65; }
+
+    .footer-links { display: flex; flex-direction: column; gap: 8px; }
+    .footer-links h4 { color: #fff; font-size: .85rem; font-weight: 700; margin-bottom: 4px; }
+    .footer-links a  { font-size: .85rem; transition: color .15s; }
+    .footer-links a:hover { color: #fff; }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 32px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: .8rem;
+    }
+
+    /* ── Responsive ───────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 60px 5vw 50px;
+      }
+
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+
+      .hero-visual { order: -1; }
+      .hero-badge  { display: none; }
+      .hero-badge2 { display: none; }
+
+      .hero-promo-img { height: 380px; }
+
+      nav ul { display: none; }
+
+      .pricing-grid { grid-template-columns: 1fr; }
+
+      .screenshot-item img { height: 360px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-icon"><img src="icon.png" alt="WealthCloud" /></div>
+    WealthCloud
+  </div>
+  <ul>
+    <li><a href="#screenshots">截圖</a></li>
+    <li><a href="#features">功能</a></li>
+    <li><a href="#categories">資產分類</a></li>
+    <li><a href="#privacy">隱私</a></li>
+    <li><a href="#contact" class="nav-cta">下載 App</a></li>
+  </ul>
+</nav>
+
+<!-- ── Hero ── -->
+<section style="padding:0;">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow"><i data-lucide="globe" style="width:14px;height:14px;stroke-width:2;vertical-align:-2px;"></i> &nbsp;專為繁體中文用戶設計</div>
+      <h1>掌握你的<br><span class="gradient">每一分財富</span></h1>
+      <p>WealthCloud 整合現金、投資、不動產與負債，提供即時淨資產計算、多幣別換算與 iCloud 跨裝置同步，讓財務管理變得清晰直覺。</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          App Store
+        </a>
+        <a href="#screenshots" class="btn-secondary">查看截圖 →</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img src="app%20screenshot/dashboard-1.png" alt="WealthCloud 財務總覽截圖" class="hero-promo-img" />
+
+      <div class="hero-badge">
+        <div class="hero-badge-icon"><i data-lucide="cloud" style="width:17px;height:17px;stroke-width:2;"></i></div>
+        <div>
+          <strong>iCloud 同步</strong>
+          <span>所有裝置即時更新</span>
+        </div>
+      </div>
+
+      <div class="hero-badge2">
+        <div class="hero-badge2-icon"><i data-lucide="lock" style="width:17px;height:17px;stroke-width:2;"></i></div>
+        <div>
+          <strong>隱私保護</strong>
+          <span>資料存於你的 iCloud</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Screenshots ── -->
+<section id="screenshots" style="padding:80px 0; background:var(--white); overflow:hidden;">
+  <div class="section-inner" style="padding:0 5vw;">
+    <div class="section-label">App 截圖</div>
+    <h2 class="section-title">真實畫面，所見即所得</h2>
+    <p class="section-desc">從財富總覽到記帳趨勢，每個功能都精心設計，讓你的財務管理體驗既美觀又高效。</p>
+  </div>
+
+  <div class="screenshots-track">
+
+    <div class="screenshot-item">
+      <img src="app%20screenshot/dashboard-1.png" alt="財務總覽" loading="lazy" />
+      <div class="screenshot-caption">
+        <div class="sc-tag">財務總覽</div>
+        <div class="sc-title">財富全貌，一眼掌握</div>
+        <div class="sc-desc">即時淨資產・資產配置・期間變動</div>
+      </div>
+    </div>
+
+    <div class="screenshot-item">
+      <img src="app%20screenshot/asset-1.png" alt="資產列表" loading="lazy" />
+      <div class="screenshot-caption">
+        <div class="sc-tag">資產列表</div>
+        <div class="sc-title">所有資產，一目了然</div>
+        <div class="sc-desc">群組分類・多幣別・跨資產類型</div>
+      </div>
+    </div>
+
+    <div class="screenshot-item">
+      <img src="app%20screenshot/mortgage-1.png" alt="貸款管理" loading="lazy" />
+      <div class="screenshot-caption">
+        <div class="sc-tag">貸款管理</div>
+        <div class="sc-title">還了多少，清清楚楚</div>
+        <div class="sc-desc">利率・期數・已償還金額一覽</div>
+      </div>
+    </div>
+
+    <div class="screenshot-item">
+      <img src="app%20screenshot/mortgage-2.png" alt="貸款攤還" loading="lazy" />
+      <div class="screenshot-caption">
+        <div class="sc-tag">貸款管理</div>
+        <div class="sc-title">攤還進度一目了然</div>
+        <div class="sc-desc">定期繳款自動記錄，免手動輸入</div>
+      </div>
+    </div>
+
+    <div class="screenshot-item">
+      <img src="app%20screenshot/dca-1.png" alt="定期定額" loading="lazy" />
+      <div class="screenshot-caption">
+        <div class="sc-tag">投資管理</div>
+        <div class="sc-title">定期定額，自動幫你記</div>
+        <div class="sc-desc">股價即時更新・到期提醒確認買入</div>
+      </div>
+    </div>
+
+    <div class="screenshot-item">
+      <img src="app%20screenshot/dca-2.png" alt="DCA 確認" loading="lazy" />
+      <div class="screenshot-caption">
+        <div class="sc-tag">投資管理</div>
+        <div class="sc-title">買入確認，成本自動計算</div>
+        <div class="sc-desc">填入實際股數，持倉即時更新</div>
+      </div>
+    </div>
+
+    <div class="screenshot-item">
+      <img src="app%20screenshot/bookkeeping.png" alt="記帳預算" loading="lazy" />
+      <div class="screenshot-caption">
+        <div class="sc-tag">記帳・預算</div>
+        <div class="sc-title">花費不超支，月月都安心</div>
+        <div class="sc-desc">每日開銷記錄・月預算設定</div>
+      </div>
+    </div>
+
+    <div class="screenshot-item">
+      <img src="app%20screenshot/trend.png" alt="資產走勢" loading="lazy" />
+      <div class="screenshot-caption">
+        <div class="sc-tag">資產走勢</div>
+        <div class="sc-title">財富成長，歷歷在目</div>
+        <div class="sc-desc">淨資產走勢・3M / 6M / 1Y 切換</div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="screenshots-hint">
+    <i data-lucide="chevrons-right" style="width:14px;height:14px;stroke-width:2.5;color:var(--accent);"></i>
+    左右滑動查看更多
+  </p>
+</section>
+
+<!-- ── Features ── -->
+<section id="features">
+  <div class="section-inner">
+    <div class="section-label">核心功能</div>
+    <h2 class="section-title">你需要的，都在這裡</h2>
+    <p class="section-desc">從日常現金流到長期投資組合，WealthCloud 提供全方位的財務追蹤工具。</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(250,107,153,.12);color:#FA6B99;"><i data-lucide="layout-dashboard"></i></div>
+        <h3>總覽儀表板</h3>
+        <p>即時淨資產、資產配置圓餅圖、期間變動趨勢一覽，讓財務全景一目了然。</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(163,143,240,.12);color:#A38FF0;"><i data-lucide="trending-up"></i></div>
+        <h3>股票 & 加密貨幣即時報價</h3>
+        <p>台股、美股、ETF 及主流加密貨幣自動抓取市價，持倉市值即時更新。</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(94,196,144,.12);color:#5EC490;"><i data-lucide="repeat"></i></div>
+        <h3>定期自動化紀錄</h3>
+        <p>薪資收入、房貸還款、訂閱費用，設定一次，每期自動執行，省去手動輸入。</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(252,179,71,.12);color:#D4872A;"><i data-lucide="calendar-check"></i></div>
+        <h3>定期定額（DCA）</h3>
+        <p>自動化定期定額投資紀錄，每期到期提醒確認買入股數，持倉成本自動計算。</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(255,128,97,.12);color:#FF8061;"><i data-lucide="globe"></i></div>
+        <h3>12 種幣別換算</h3>
+        <p>支援 TWD、USD、JPY、EUR 等 12 種幣別，全站自動換算為你選定的顯示幣別。</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(250,107,153,.12);color:#FA6B99;"><i data-lucide="landmark"></i></div>
+        <h3>完整負債管理</h3>
+        <p>房貸、車貸、信用卡詳細設定，寬限期、年利率、每月還款額完整記錄。</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(94,196,144,.12);color:#5EC490;"><i data-lucide="folder-open"></i></div>
+        <h3>資產群組</h3>
+        <p>自訂群組與顏色，將資產依帳戶、用途或機構分類，輕鬆管理複雜投資組合。</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(163,143,240,.12);color:#A38FF0;"><i data-lucide="file-up"></i></div>
+        <h3>CSV / PDF 匯出</h3>
+        <p>依類別篩選後匯出完整資產清單，CSV 相容 Excel，PDF 適合列印存檔。</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(252,179,71,.12);color:#D4872A;"><i data-lucide="image"></i></div>
+        <h3>照片附件</h3>
+        <p>為資產附上購買憑證、權狀或合約照片，iCloud 加密儲存，不怕遺失。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── How It Works ── -->
+<section id="how">
+  <div class="section-inner">
+    <div class="section-label">使用流程</div>
+    <h2 class="section-title">三步驟，建立你的財務全貌</h2>
+    <p class="section-desc">簡單直覺的操作，讓你在幾分鐘內就能看到完整的財務樣貌。</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon" style="background:rgba(99,179,237,.12);color:#3B8DD4;"><i data-lucide="plus-circle"></i></div>
+        <h3>新增資產與負債</h3>
+        <p>輸入你的現金、投資帳戶、房產、車輛與貸款，支援多種子類別與幣別。</p>
+      </div>
+      <div class="step">
+        <div class="step-icon" style="background:rgba(163,143,240,.12);color:#A38FF0;"><i data-lucide="settings"></i></div>
+        <h3>設定定期自動化</h3>
+        <p>設定每月薪資匯入、房貸扣款、定期定額，系統自動到期執行，免手動記錄。</p>
+      </div>
+      <div class="step">
+        <div class="step-icon" style="background:rgba(94,196,144,.12);color:#38A070;"><i data-lucide="bar-chart-2"></i></div>
+        <h3>掌握財務趨勢</h3>
+        <p>在總覽頁查看淨資產走勢、資產配置，切換時間區間了解財富成長軌跡。</p>
+      </div>
+      <div class="step">
+        <div class="step-icon" style="background:rgba(99,179,237,.12);color:#3B8DD4;"><i data-lucide="cloud"></i></div>
+        <h3>跨裝置無縫同步</h3>
+        <p>透過 iCloud 自動同步 iPhone 與 iPad，換裝置不需重新輸入任何資料。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Categories ── -->
+<section id="categories">
+  <div class="section-inner">
+    <div class="section-label">資產分類</div>
+    <h2 class="section-title">涵蓋所有財務面向</h2>
+    <p class="section-desc">從口袋裡的現金到名下的房產，每一種資產類型都有專屬欄位。</p>
+
+    <div class="cat-grid">
+      <div class="cat-card" style="background:rgba(250,107,153,.08); border:1.5px solid rgba(250,107,153,.2);">
+        <div class="cat-icon" style="background:rgba(250,107,153,.15);color:#FA6B99;"><i data-lucide="banknote"></i></div>
+        <div class="cat-name" style="color:#FA6B99;">流動資金</div>
+        <div class="cat-subs">現金・銀行存款<br>定期存款・外幣</div>
+      </div>
+      <div class="cat-card" style="background:rgba(163,143,240,.08); border:1.5px solid rgba(163,143,240,.2);">
+        <div class="cat-icon" style="background:rgba(163,143,240,.15);color:#A38FF0;"><i data-lucide="trending-up"></i></div>
+        <div class="cat-name" style="color:#A38FF0;">投資</div>
+        <div class="cat-subs">股票・基金・債券<br>保險・加密貨幣</div>
+      </div>
+      <div class="cat-card" style="background:rgba(252,179,71,.08); border:1.5px solid rgba(252,179,71,.2);">
+        <div class="cat-icon" style="background:rgba(252,179,71,.15);color:#D4872A;"><i data-lucide="home"></i></div>
+        <div class="cat-name" style="color:#D4872A;">固定資產</div>
+        <div class="cat-subs">住宅・土地・商業<br>車輛・珠寶・藝術品</div>
+      </div>
+      <div class="cat-card" style="background:rgba(94,196,144,.08); border:1.5px solid rgba(94,196,144,.2);">
+        <div class="cat-icon" style="background:rgba(94,196,144,.15);color:#38A070;"><i data-lucide="users"></i></div>
+        <div class="cat-name" style="color:#38A070;">應收款</div>
+        <div class="cat-subs">借出款項<br>押金・保證金</div>
+      </div>
+      <div class="cat-card" style="background:rgba(255,128,97,.08); border:1.5px solid rgba(255,128,97,.2);">
+        <div class="cat-icon" style="background:rgba(255,128,97,.15);color:#E05A30;"><i data-lucide="landmark"></i></div>
+        <div class="cat-name" style="color:#E05A30;">負債</div>
+        <div class="cat-subs">房貸・車貸・信用卡<br>個人貸款・學貸</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Privacy ── -->
+<section id="privacy">
+  <div class="section-inner">
+    <div class="section-label">隱私 & 安全</div>
+    <h2 class="section-title">你的財務資料，只屬於你</h2>
+    <p class="section-desc">WealthCloud 不收集任何個人財務資料，所有資料儲存於你的 iCloud 帳戶，完全由你掌控。</p>
+
+    <div class="privacy-grid">
+      <div class="privacy-card">
+        <div class="privacy-icon" style="background:rgba(99,179,237,.12);color:#3B8DD4;"><i data-lucide="cloud"></i></div>
+        <h3>iCloud 加密儲存</h3>
+        <p>所有資料透過 Apple iCloud 加密儲存，僅你本人可存取，開發者無法讀取。</p>
+      </div>
+      <div class="privacy-card">
+        <div class="privacy-icon" style="background:rgba(255,128,97,.12);color:#E05A30;"><i data-lucide="shield-off"></i></div>
+        <h3>零追蹤</h3>
+        <p>App 不包含任何第三方廣告 SDK 或追蹤程式碼，不收集使用行為資料。</p>
+      </div>
+      <div class="privacy-card">
+        <div class="privacy-icon" style="background:rgba(163,143,240,.12);color:#A38FF0;"><i data-lucide="eye-off"></i></div>
+        <h3>金額遮罩</h3>
+        <p>一鍵隱藏所有金額，在公開場合使用 App 不必擔心他人窺視你的財務狀況。</p>
+      </div>
+      <div class="privacy-card">
+        <div class="privacy-icon" style="background:rgba(94,196,144,.12);color:#38A070;"><i data-lucide="smartphone"></i></div>
+        <h3>本機優先</h3>
+        <p>資料本機儲存為主，即使離線也能完整使用，網路連線僅用於取得市價與匯率。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact ── -->
+<section id="contact" style="background:var(--white); padding:60px 5vw;">
+  <div class="section-inner" style="text-align:center;">
+    <div class="section-label">聯絡我們</div>
+    <h2 class="section-title">有問題？我們在這裡</h2>
+    <p class="section-desc" style="margin:0 auto 32px;">如有功能建議、問題回報或其他需求，歡迎透過 Email 與我們聯繫。</p>
+    <a href="mailto:aurapace2325@gmail.com" class="btn-primary" style="display:inline-flex; margin:0 auto;">
+      <i data-lucide="mail" style="width:16px;height:16px;stroke-width:2;margin-right:6px;vertical-align:-2px;"></i>aurapace2325@gmail.com
+    </a>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-icon"><img src="icon.png" alt="WealthCloud" /></div>
+        WealthCloud
+      </div>
+      <p class="footer-tagline">個人資產管理 App，讓你隨時掌握自己的財務全貌。適用於 iOS 17+ / iPadOS 17+。</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>功能</h4>
+      <a href="#screenshots">App 截圖</a>
+      <a href="#features">核心功能</a>
+      <a href="#categories">資產分類</a>
+      <a href="#how">使用流程</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>支援</h4>
+      <a href="privacy.html">隱私政策</a>
+      <a href="#contact">聯絡我們</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 AuraPace Studio. All rights reserved.</span>
+    <span>Made with ♥ in Taiwan &nbsp;·&nbsp; iOS 17+ / iPadOS 17+</span>
+  </div>
+</footer>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>

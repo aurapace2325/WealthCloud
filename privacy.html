@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隱私權政策 — WealthCloud</title>
+  <meta name="description" content="WealthCloud 隱私權政策。我們重視你的隱私，所有資料完全儲存於你的裝置與 iCloud，不會收集或出售個人資訊。" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #FA6B99;
+      --honey:   #FCB347;
+      --sage:    #5EC490;
+      --lavender:#A38FF0;
+      --accent:  #FF8061;
+      --cream:   #FFF7ED;
+      --peach:   #FFEDD9;
+      --text:    #1C1714;
+      --muted:   #7A6A60;
+      --border:  #F0E4D6;
+      --white:   #FFFFFF;
+      --radius:  16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 60px;
+      background: rgba(255,247,237,.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .nav-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── Layout ── */
+    .page-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 5vw 80px;
+    }
+
+    .page-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--peach);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .meta {
+      font-size: .85rem;
+      color: var(--muted);
+      margin-bottom: 48px;
+    }
+
+    /* ── Content ── */
+    .section {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+
+    .section h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section h2 .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .section p {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-bottom: 10px;
+    }
+
+    .section p:last-child { margin-bottom: 0; }
+
+    .section ul {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+    }
+
+    .section ul li {
+      font-size: .95rem;
+      color: var(--muted);
+      padding: 5px 0 5px 18px;
+      position: relative;
+    }
+
+    .section ul li::before {
+      content: "·";
+      position: absolute;
+      left: 4px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .highlight-box {
+      background: var(--peach);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 14px;
+      font-size: .9rem;
+      color: var(--text);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 5vw;
+      border-top: 1px solid var(--border);
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .section { padding: 22px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-icon"><img src="icon.png" alt="WealthCloud" /></div>
+    WealthCloud
+  </a>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-label">Privacy Policy</div>
+  <h1>隱私權政策</h1>
+  <p class="meta">最後更新：2026 年 4 月 &nbsp;·&nbsp; AuraPace Studio</p>
+
+  <!-- 1 -->
+  <div class="section">
+    <h2><span class="dot"></span>總覽</h2>
+    <p>WealthCloud（以下簡稱「本 App」）由 AuraPace Studio 開發與維護。我們深切重視你的隱私，設計本 App 的核心原則是：<strong>你的資料屬於你</strong>。</p>
+    <div class="highlight-box">
+      📦 所有財務資料完全儲存在你的裝置本機與 iCloud 私有資料庫中，AuraPace Studio 無法存取、查閱或取得你的任何財務資訊。
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="section">
+    <h2><span class="dot"></span>我們收集哪些資料</h2>
+    <p>本 App <strong>不會</strong>主動收集任何個人識別資訊。以下說明各功能涉及的資料流向：</p>
+    <ul>
+      <li><strong>財務資料（資產、負債、記帳記錄）</strong>：僅儲存於你的裝置本機及你的 iCloud 私有容器，不經過我們的伺服器。</li>
+      <li><strong>股票報價</strong>：App 會向第三方行情服務查詢你輸入的股票代碼以取得即時市價。查詢時僅傳送代碼本身，不包含任何個人資訊。</li>
+      <li><strong>訂閱與購買</strong>：透過 Apple App Store 的 StoreKit 處理，付款資訊由 Apple 管理，我們不會取得你的信用卡或付款明細。</li>
+      <li><strong>崩潰回報</strong>：App 使用 Apple 內建的崩潰回報機制（依你在裝置上的 iOS 設定決定是否分享），我們僅能取得匿名的技術診斷資料。</li>
+    </ul>
+  </div>
+
+  <!-- 3 -->
+  <div class="section">
+    <h2><span class="dot"></span>我們不做的事</h2>
+    <ul>
+      <li>不建立使用者帳號，不要求註冊或登入</li>
+      <li>不埋設任何第三方廣告或追蹤 SDK</li>
+      <li>不販售、出租或交換你的任何資訊</li>
+      <li>不存取你的聯絡人、相機（除非你主動選擇附加照片）或位置</li>
+    </ul>
+  </div>
+
+  <!-- 4 -->
+  <div class="section">
+    <h2><span class="dot"></span>iCloud 同步</h2>
+    <p>若你已登入 iCloud 帳號並開啟 iCloud 雲端空間，本 App 會透過 Apple CloudKit 將資料同步至你的私有 iCloud 資料庫，以便跨裝置使用。</p>
+    <p>此資料儲存在你的 Apple 帳號下，受 Apple 隱私政策保護，AuraPace Studio 無法存取。你可以隨時在 iOS「設定 → Apple ID → iCloud」中關閉同步。</p>
+  </div>
+
+  <!-- 5 -->
+  <div class="section">
+    <h2><span class="dot"></span>照片附件</h2>
+    <p>若你選擇在資產頁面附加照片，這些圖片將儲存於本機及 iCloud（同上）。本 App 僅在你主動操作時存取相片圖庫，不會在背景讀取你的照片。</p>
+  </div>
+
+  <!-- 6 -->
+  <div class="section">
+    <h2><span class="dot"></span>Face ID / Touch ID</h2>
+    <p>若你啟用 App 鎖定功能，本 App 透過 Apple 的 LocalAuthentication 框架進行生物辨識驗證。生物特徵資料完全由 Apple 管理，本 App 及 AuraPace Studio 均不會取得或儲存你的生物辨識資訊。</p>
+  </div>
+
+  <!-- 7 -->
+  <div class="section">
+    <h2><span class="dot"></span>資料刪除</h2>
+    <p>你可以隨時在 App 內「設定 → 清除所有資料」刪除全部本機資料。若要同時刪除 iCloud 備份，請至「設定 → Apple ID → iCloud → 管理儲存空間」中移除 WealthCloud 的 iCloud 資料。</p>
+    <p>解除安裝 App 後，本機資料將隨之刪除；iCloud 資料請依上述步驟手動清除。</p>
+  </div>
+
+  <!-- 8 -->
+  <div class="section">
+    <h2><span class="dot"></span>兒童隱私</h2>
+    <p>本 App 不針對 13 歲以下兒童設計，也不會主動收集兒童的個人資訊。</p>
+  </div>
+
+  <!-- 9 -->
+  <div class="section">
+    <h2><span class="dot"></span>政策變更</h2>
+    <p>若本政策有重大變更，我們將更新本頁面頂部的「最後更新」日期。建議你定期查閱。繼續使用本 App 即表示你接受更新後的政策。</p>
+  </div>
+
+  <!-- 10 -->
+  <div class="section">
+    <h2><span class="dot"></span>聯絡我們</h2>
+    <p>若你對本隱私政策有任何疑問，歡迎透過 Email 與我們聯繫：</p>
+    <p><a href="mailto:aurapace2325@gmail.com">aurapace2325@gmail.com</a></p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 AuraPace Studio &nbsp;·&nbsp; <a href="index.html">回首頁</a></p>
+</footer>
+
+</body>
+</html>
